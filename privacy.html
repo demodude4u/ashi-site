@@ -49,14 +49,14 @@
       <li><strong>A private backup.</strong> The household's journal and notes are backed up each night to a private
         GitHub repository that only the household can access. Sign-in tokens are never included.</li>
       <li><strong>The AI that runs Ashi.</strong> Ashi is powered by Claude, an AI model made by Anthropic. When a
-        household member asks something, the relevant calendar or Trello details are sent to Claude to work out the
+        household member asks something in words, the relevant calendar or Trello details are sent to Claude to work out the
         answer.</li>
       <li><strong>A second opinion, without calendar or Trello data.</strong> For a design or how-to question (like the
         parts for a home project), or to draw a picture, Ashi may ask Codex, an AI model made by OpenAI, on the
         household's own account.
         Calendar and Trello information is never sent to it.</li>
       <li><strong>Discord.</strong> Ashi's answers, which may mention an event or card, are sent to the household member
-        as a Discord direct message.</li>
+        as a Discord direct message. The <code>/schedule</code> command's answer goes straight there, without Claude.</li>
     </ul>
     <p>Nothing is shared with anyone else.</p>
 
