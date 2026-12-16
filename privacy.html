@@ -32,6 +32,11 @@
         every few minutes against searches they've set up (such as deliveries, orders, appointments and bills), so it
         can tell them when something changes. It's only ever reached for that person, never for anyone else in the
         household.</li>
+      <li><strong>One Google Sheet, read-only</strong>, only for a household member who signs in and names that sheet
+        (such as a pet-care log kept by an app). Ashi reads that one sheet, when that person's assistant needs it, and
+        can't change anything in it; Google itself doesn't allow that with the access granted. That access would let it
+        read the person's other sheets too, but Ashi never asks for any sheet other than the one named at sign-in, and a
+        different sheet needs a new sign-in by that person.</li>
       <li><strong>Trello</strong>, only after a household member signs in: that person's own boards, lists and cards,
         read and updated when they ask.</li>
       <li><strong>HoYoLAB</strong>, only for a household member who connects it: their HoYoLAB sign-in cookie, used once a
@@ -58,17 +63,17 @@
       <li><strong>A private backup.</strong> The household's journal and notes are backed up each night to a private
         GitHub repository that only the household can access. Sign-in tokens are never included.</li>
       <li><strong>The AI that runs Ashi.</strong> Ashi is powered by Claude, an AI model made by Anthropic. When a
-        household member asks something in words, the relevant calendar or Trello details are sent to Claude to work out the
+        household member asks something in words, the relevant calendar, Trello or sheet details are sent to Claude to work out the
         answer. An email is sent to Claude only when that household member's own assistant reads it for them.</li>
       <li><strong>Email stays with its owner.</strong> Ashi doesn't keep copies of email. What it reads is shown to that
         household member's own assistant and to that member on Discord, and to no one else. Ashi notes only what the
         member would want remembered, like a delivery date or a bill's amount and due date, in the household's private
         notes. To make sure email text never leaves, Ashi keeps a list of scrambled fingerprints (one-way hashes, from
         which no words can be read back) of the email it has shown, and refuses to pass on text that matches.</li>
-      <li><strong>A second opinion, without calendar, Trello or email data.</strong> For a design or how-to question (like the
+      <li><strong>A second opinion, without calendar, Trello, sheet or email data.</strong> For a design or how-to question (like the
         parts for a home project), or to draw a picture, Ashi may ask Codex, an AI model made by OpenAI, on the
         household's own account.
-        Calendar, Trello and email information is never sent to it.</li>
+        Calendar, Trello, sheet and email information is never sent to it.</li>
       <li><strong>Discord.</strong> Ashi's answers, which may mention an event, card or email, are sent to the household member
         as a Discord direct message. The <code>/schedule</code> command's answer goes straight there, without Claude.</li>
     </ul>
@@ -84,7 +89,7 @@
       <li>Google access can be removed at any time at
         <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
       <li>Trello access can be removed under Trello's account settings, Applications.</li>
-      <li>Gmail access can be removed the same way, at Google, or by asking Ashi to sign out of it.</li>
+      <li>Gmail and Google Sheet access can be removed the same way, at Google, or by asking Ashi to sign out of it.</li>
       <li>Once access is removed, Ashi can't read or change anything. The household can delete its stored tokens and
         journal entries from its own computer at any time.</li>
     </ul>
